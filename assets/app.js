@@ -196,6 +196,157 @@
     });
   }
 
+  /* ---------- 홈페이지 직통 샘플 신청 폼 (#sample-form → FormSubmit AJAX) ---------- */
+  var SF_ENDPOINT = 'https://formsubmit.co/ajax/wonho1767@naver.com';
+  var SF_BACKUP = 'https://forms.gle/DzvrJEHidmmCpkxz7';
+  var sampleForm = document.getElementById('sample-form');
+  var sfStatus = document.getElementById('sf-status');
+  var sfSuccess = document.getElementById('sf-success');
+  var sfBtn = document.getElementById('sf-submit');
+  var sfAgain = document.getElementById('sf-again');
+  var sfCompany = document.getElementById('sf-company');
+  var sfPhone = document.getElementById('sf-phone');
+
+  function sfSay(html, isError) {
+    if (!sfStatus) return;
+    sfStatus.innerHTML = html || '';
+    sfStatus.classList.toggle('is-error', !!isError);
+  }
+
+  function sfBusy(on) {
+    if (!sfBtn) return;
+    sfBtn.disabled = !!on;
+    sfBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+    var label = sfBtn.querySelector('.sf-submit-label');
+    if (label) label.textContent = on ? '보내는 중…' : '무료 샘플 신청 보내기';
+  }
+
+  function sfFail() {
+    sfBusy(false);
+    sfSay(
+      '<strong>전송이 되지 않았습니다.</strong>' +
+      '잠시 후 다시 시도하시거나 <a href="tel:01045601767">010-4560-1767</a>으로 전화 주세요.<br>' +
+      '급하시면 <a href="' + SF_BACKUP + '" target="_blank" rel="noopener">백업 신청서(구글폼)</a>로도 접수하실 수 있습니다.',
+      true
+    );
+  }
+
+  if (sampleForm) {
+    sampleForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sfBtn && sfBtn.disabled) return;
+
+      var company = (sfCompany && sfCompany.value || '').trim();
+      var phone = (sfPhone && sfPhone.value || '').trim();
+      var industry = (document.getElementById('sf-industry') || {}).value || '';
+      var memo = (document.getElementById('sf-memo') || {}).value || '';
+      memo = memo.trim();
+      var honey = (document.getElementById('sf-honey') || {}).value || '';
+      honey += (document.getElementById('sf-honeypot') || {}).value || '';
+
+      if (!company) {
+        sfSay('업체명 / 사업장명을 입력해 주세요.', true);
+        if (sfCompany) sfCompany.focus();
+        return;
+      }
+      if (!phone) {
+        sfSay('연락처를 입력해 주세요.', true);
+        if (sfPhone) sfPhone.focus();
+        return;
+      }
+      if (!/^[0-9+\-\s()]{7,}$/.test(phone)) {
+        sfSay('연락처 형식을 확인해 주세요. (예: 010-0000-0000)', true);
+        if (sfPhone) sfPhone.focus();
+        return;
+      }
+      if (honey) return; // 스팸 방지용 숨김 항목이 채워진 경우 조용히 무시
+
+      var payload = {
+        '업체명': company,
+        '업종': industry || '미선택',
+        '연락처': phone,
+        '지역 및 세탁 품목/수량': memo || '(미입력)',
+        '접수 경로': 'miwash.kr 홈페이지 #sample-form',
+        '_subject': '[명인산업 홈페이지] 무료 샘플·견적 문의',
+        '_template': 'table',
+        '_captcha': 'false',
+        '_honey': '',
+        '_honeypot': ''
+      };
+
+      sfSay('');
+      sfBusy(true);
+
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 15000) : null;
+
+      fetch(SF_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      })
+        .then(function (res) {
+          return res.text().then(function (text) {
+            var data = null;
+            try { data = JSON.parse(text); } catch (err) { data = null; }
+            return { ok: res.ok, status: res.status, data: data };
+          });
+        })
+        .then(function (r) {
+          // FormSubmit은 오류도 HTTP 200 + success:"false"(문자열)로 돌려줍니다.
+          if (!r.ok || !r.data || String(r.data.success) !== 'true') throw new Error('not_delivered');
+          if (timer) window.clearTimeout(timer);
+          sfBusy(false);
+          sfSay('');
+          sampleForm.hidden = true;
+          if (sfSuccess) {
+            sfSuccess.hidden = false;
+            sfSuccess.focus({ preventScroll: true });
+          }
+        })
+        .catch(function () {
+          if (timer) window.clearTimeout(timer);
+          sfFail();
+        });
+    });
+
+    if (sfAgain) {
+      sfAgain.addEventListener('click', function () {
+        if (sfSuccess) sfSuccess.hidden = true;
+        sampleForm.hidden = false;
+        sampleForm.reset();
+        sfSay('');
+        sfBusy(false);
+        if (sfCompany) sfCompany.focus({ preventScroll: true });
+      });
+    }
+
+    sampleForm.addEventListener('input', function () {
+      if (sfStatus && sfStatus.textContent) sfSay('');
+    });
+  }
+
+  /* ---------- #sample-form 링크: 부드럽게 스크롤 + 업체명 입력란 포커스 ---------- */
+  if (sampleForm) {
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="#sample-form"]'), function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (sfSuccess && !sfSuccess.hidden) {
+          // 이미 접수 완료 화면이면 새 신청서로 돌아갑니다.
+          sfSuccess.hidden = true;
+          sampleForm.hidden = false;
+          sampleForm.reset();
+        }
+        sampleForm.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        window.setTimeout(function () {
+          if (sfCompany) sfCompany.focus({ preventScroll: true });
+        }, reduceMotion ? 0 : 420);
+      });
+    });
+  }
+
   /* ---------- 공장 사진 라이트박스 ---------- */
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lbImage');
