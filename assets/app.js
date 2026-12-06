@@ -196,8 +196,8 @@
     });
   }
 
-  /* ---------- 홈페이지 직통 샘플 신청 폼 (#sample-form → FormSubmit AJAX) ---------- */
-  var SF_ENDPOINT = 'https://formsubmit.co/ajax/wonho1767@naver.com';
+  /* ---------- 홈페이지 직통 샘플 신청 폼 (#sample-form → Google Apps Script 웹 앱) ---------- */
+  var SF_ENDPOINT = 'https://script.google.com/macros/s/AKfycby2lMpKJ2SCuNUugd7IpykaA4kdXh7E2bRcYzsiVUwettbOkbI2SsnRIby6v_H8mgGN/exec';
   var SF_BACKUP = 'https://forms.gle/DzvrJEHidmmCpkxz7';
   var sampleForm = document.getElementById('sample-form');
   var sfStatus = document.getElementById('sf-status');
@@ -262,27 +262,23 @@
       if (honey) return; // 스팸 방지용 숨김 항목이 채워진 경우 조용히 무시
 
       var payload = {
-        '업체명': company,
-        '업종': industry || '미선택',
-        '연락처': phone,
-        '지역 및 세탁 품목/수량': memo || '(미입력)',
-        '접수 경로': 'miwash.kr 홈페이지 #sample-form',
-        '_subject': '[명인산업 홈페이지] 무료 샘플·견적 문의',
-        '_template': 'table',
-        '_captcha': 'false',
-        '_honey': '',
-        '_honeypot': ''
+        company: company,
+        industry: industry || '미선택',
+        phone: phone,
+        memo: memo || '(미입력)',
+        honey: ''
       };
 
       sfSay('');
       sfBusy(true);
 
       var ctrl = window.AbortController ? new AbortController() : null;
-      var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 15000) : null;
+      var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 25000) : null;
 
       fetch(SF_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        // CORS preflight를 피하려고 text/plain으로 보냅니다(Apps Script가 본문 JSON을 그대로 받습니다).
+        headers: { 'Content-Type': 'text/plain;charset=utf-8', 'Accept': 'application/json' },
         body: JSON.stringify(payload),
         signal: ctrl ? ctrl.signal : undefined
       })
@@ -294,8 +290,8 @@
           });
         })
         .then(function (r) {
-          // FormSubmit은 오류도 HTTP 200 + success:"false"(문자열)로 돌려줍니다.
-          if (!r.ok || !r.data || String(r.data.success) !== 'true') throw new Error('not_delivered');
+          // Apps Script 웹 앱은 {"ok":true,"receivedAt":"..."} 를 돌려줍니다.
+          if (!r.ok || !r.data || r.data.ok !== true) throw new Error('not_delivered');
           if (timer) window.clearTimeout(timer);
           sfBusy(false);
           sfSay('');
