@@ -328,6 +328,7 @@
   .kpi:nth-child(n){border-left:0;border-top:1px solid #eaf1f7}
   .kpi:nth-child(1),.kpi:nth-child(2){border-top:0}
   .kpi:nth-child(even){border-left:1px solid #eaf1f7}
+  .kpi:nth-child(4){grid-column:auto}
   .kpi:last-child{grid-column:span 2}
   .kpi-foot{font-size:11.5px;padding:10px 14px 12px;line-height:1.5}
 
