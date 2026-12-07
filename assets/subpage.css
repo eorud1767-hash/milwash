@@ -1,0 +1,226 @@
+/* ==========================================================================
+   명인산업 (miwash.kr) — 시안용 공통 보조 스타일
+   메인 개편(키워드·지역 섹션)과 하위 페이지(업종·권역)에서 함께 사용합니다.
+   배포 전 검토용 파일이며 라이브에는 아직 반영되지 않았습니다.
+   ========================================================================== */
+
+/* ---------- 메인: H1 키워드 라인 ---------- */
+.h1-kw{
+  display:block;
+  margin-bottom:.28em;
+  font-size:.44em;
+  line-height:1.2;
+  letter-spacing:.02em;
+  font-weight:800;
+  color:#9ed2ff;
+}
+
+/* ---------- 메인: 업종 카드 '자세히 보기' ---------- */
+.sector-more{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:16px;padding-top:14px;
+  border-top:1px dashed #d8e4ef;
+  width:100%;
+  font-size:13.5px;font-weight:700;color:var(--blue);
+}
+.sector-more span{transition:transform .18s ease}
+.sector-more:hover{color:#155a94}
+.sector-more:hover span{transform:translateX(3px)}
+
+/* ---------- 메인: 지역 카드 ---------- */
+.area-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.area-card{
+  display:flex;flex-direction:column;gap:6px;
+  padding:22px 20px 18px;
+  border:1px solid #dbe6f0;border-radius:var(--radius);
+  background:#fff;box-shadow:var(--shadow-sm);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.area-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#b9d3ea}
+.area-card strong{font-size:18px;color:var(--navy);letter-spacing:-.02em;line-height:1.35}
+.area-card span{font-size:12.8px;color:var(--muted);line-height:1.55}
+.area-card em{
+  margin-top:auto;padding-top:14px;font-style:normal;
+  font-size:13px;font-weight:700;color:var(--blue);
+  display:inline-flex;align-items:center;gap:5px;
+}
+.area-card em span{color:var(--blue)}
+
+/* 지역 1장 구조: 경남 전 지역 통합 카드 */
+.area-grid.is-one{grid-template-columns:1fr}
+.area-card-wide{
+  gap:10px;padding:32px 34px 26px;
+  background:linear-gradient(135deg,#ffffff 0%,#f2f8fe 100%);
+  border-color:#c9dced;
+}
+.area-card-wide .area-kicker{
+  font-size:12.5px;font-weight:800;letter-spacing:.01em;color:var(--blue);
+}
+.area-card-wide strong{font-size:clamp(19px,2.3vw,25px);line-height:1.42}
+.area-card-wide span{font-size:14.5px;line-height:1.7;max-width:920px;color:var(--ink-2)}
+.area-card-wide em{
+  margin-top:16px;padding-top:14px;width:100%;
+  border-top:1px dashed #cfdfec;font-size:14px;
+}
+
+/* ---------- 하위 페이지: 상단 ---------- */
+.subhero{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(40px,5.5vw,76px) 0 clamp(44px,6vw,78px);
+  background:linear-gradient(135deg,#072038 0%,#0b2b4a 52%,#123a63 100%);
+  color:#fff;
+}
+.subhero::after{
+  content:"";position:absolute;z-index:-1;inset:auto -12% -60% 38%;
+  height:150%;border-radius:50%;
+  background:radial-gradient(closest-side, rgba(46,140,214,.34), rgba(46,140,214,0));
+}
+.subhero .container{position:relative;z-index:1}
+.crumbs{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  margin-bottom:22px;font-size:12.5px;color:#8fb0ca;letter-spacing:0;
+}
+.crumbs a{color:#b7d6ee}
+.crumbs a:hover{color:#fff}
+.crumbs strong{color:#fff;font-weight:700}
+.subhero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 13px;border-radius:999px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  font-size:12.5px;font-weight:700;color:#d9ecfb;letter-spacing:.01em;
+}
+.subhero h1{
+  margin-top:18px;
+  font-size:clamp(28px,4.2vw,48px);
+  line-height:1.26;letter-spacing:-.035em;font-weight:800;
+}
+.subhero-lead{
+  margin-top:16px;max-width:780px;
+  font-size:clamp(15px,1.5vw,17.5px);line-height:1.78;color:#cfe2f1;
+}
+.sp-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.sp-actions .btn{white-space:nowrap}
+.sp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.sp-chips li{
+  padding:7px 13px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  font-size:12.5px;font-weight:600;color:#e4f1fb;
+}
+
+/* ---------- 하위 페이지: 본문 공통 ---------- */
+.sp-lead-block{max-width:820px;font-size:16.5px;line-height:1.86;color:var(--ink-2)}
+.sp-lead-block strong{color:var(--navy)}
+.sp-note{
+  display:flex;gap:10px;align-items:flex-start;
+  margin-top:26px;padding:16px 18px;
+  border-radius:12px;background:var(--blue-soft);
+  font-size:13.5px;line-height:1.7;color:#2d4a63;
+}
+.sp-note svg{width:18px;height:18px;flex:none;margin-top:2px;fill:var(--blue)}
+
+.sp-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px;margin-top:28px}
+.sp-list li{
+  position:relative;padding-left:26px;
+  font-size:15.5px;line-height:1.7;color:var(--ink-2);
+}
+.sp-list li::before{
+  content:"";position:absolute;left:0;top:.55em;
+  width:9px;height:9px;border-radius:2px;background:var(--blue);
+  transform:rotate(45deg);
+}
+.sp-list li b{color:var(--navy)}
+
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sp-grid.two{grid-template-columns:repeat(2,1fr)}
+.sp-card{
+  padding:22px 22px 20px;border:1px solid #dbe6f0;border-radius:var(--radius);
+  background:#fff;box-shadow:var(--shadow-sm);
+}
+.sp-card h3{font-size:17px;color:var(--navy);letter-spacing:-.02em;margin-bottom:8px}
+.sp-card p{font-size:14px;line-height:1.72;color:var(--ink-2)}
+.sp-card .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;margin-bottom:10px;border-radius:8px;
+  background:var(--navy);color:#fff;font-size:13px;font-weight:800;
+}
+.sp-card .sp-card-tag{
+  margin-top:10px;padding-top:10px;border-top:1px dashed #e2ebf3;
+  font-size:12.5px;font-weight:700;color:var(--blue);
+}
+
+.sp-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.sp-fact{
+  padding:18px 18px 16px;border-radius:14px;
+  background:#fff;border:1px solid #dbe6f0;
+}
+.sp-fact strong{display:block;font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.sp-fact span{display:block;margin-top:2px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+
+.sp-table{width:100%;border-collapse:collapse;margin-top:26px;font-size:14.5px}
+.sp-table th,.sp-table td{
+  padding:14px 16px;border-bottom:1px solid var(--line);
+  text-align:left;vertical-align:top;line-height:1.7;
+}
+.sp-table th{
+  width:150px;color:var(--navy);font-weight:700;
+  background:#f7fafd;white-space:nowrap;
+}
+.sp-table td{color:var(--ink-2)}
+
+.sp-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.sp-rel a{
+  display:flex;flex-direction:column;gap:4px;
+  padding:18px 20px;border:1px solid #dbe6f0;border-radius:12px;background:#fff;
+  font-size:15px;font-weight:700;color:var(--navy);
+  transition:border-color .18s ease, box-shadow .18s ease;
+}
+.sp-rel a:hover{border-color:#b9d3ea;box-shadow:var(--shadow-sm)}
+.sp-rel a small{font-size:12.5px;font-weight:500;color:var(--muted)}
+
+.sp-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;
+  padding:clamp(26px,3.4vw,40px);
+  border-radius:22px;background:linear-gradient(135deg,#0b2b4a,#123a63);
+  color:#fff;
+}
+.sp-cta h2{font-size:clamp(21px,2.4vw,28px);line-height:1.35;letter-spacing:-.025em}
+.sp-cta p{margin-top:8px;font-size:14.5px;color:#c9dbea}
+.sp-cta-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+.btn-white{background:#fff;border-color:#fff;color:var(--navy)}
+.btn-white:hover{background:#eef6fd;border-color:#eef6fd}
+
+/* ---------- 푸터 4열 ---------- */
+@media (min-width:961px){
+  .footer-nav{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1179px){
+  .area-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:1024px){
+  .sp-grid{grid-template-columns:repeat(2,1fr)}
+  .sp-facts{grid-template-columns:repeat(2,1fr)}
+  .sp-rel{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:960px){
+  /* 닫힌 모바일 메뉴가 상단 바 위로 살짝 보이지 않도록 더 위로 올립니다. */
+  .nav{transform:translateY(-120%)}
+  .nav.is-open{transform:translateY(0)}
+}
+@media (max-width:720px){
+  .area-grid{grid-template-columns:1fr}
+  .topbar-loc{display:none}
+  .topbar-inner{justify-content:flex-start}
+  .sp-grid,.sp-grid.two,.sp-facts,.sp-rel{grid-template-columns:1fr}
+  .sp-list{grid-template-columns:1fr;gap:10px}
+  .sp-chips{gap:6px}
+  .sp-chips li{font-size:12px;padding:6px 11px}
+  .sp-table th{width:104px;padding:12px 10px;font-size:13.5px}
+  .sp-table td{padding:12px 10px;font-size:13.5px}
+  .sp-cta{align-items:flex-start}
+  .sp-cta-actions{width:100%}
+  .sp-cta-actions .btn{flex:1;justify-content:center}
+  .area-card-wide{padding:24px 20px 20px}
+}
