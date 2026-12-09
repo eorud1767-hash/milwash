@@ -13,8 +13,8 @@ myeongin-web/
 │   ├── logo.png        # 로고(흰 배경)
 │   ├── favicon.png / apple-touch-icon.png
 │   ├── og-image.jpg    # SNS 공유 미리보기 (1200×628)
-│   ├── hero-factory.jpg        # 히어로: 본사 전경 + 배송 차량 3대
-│   ├── factory-front.jpg       # 오시는 길: 본사 전경
+│   ├── hero-factory.jpg        # 히어로: 본사 전경 + 배송 차량 4대
+│   ├── factory-front.jpg       # 공장 안내·오시는 길: 본사 전경 (1200×1200)
 │   ├── washer-sevenstar.jpg    # Seven Star KBW-100 대형 세탁기
 │   ├── ironer-mitsubishi.jpg   # 대형 롤러 아이로너
 │   ├── folder-toto.jpg         # TOTO FOLDER 자동 폴딩기
