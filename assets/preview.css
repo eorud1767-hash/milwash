@@ -593,3 +593,67 @@
   .reel-play-ico{width:64px;height:64px}
   .reel-play-ico svg{width:28px;height:28px}
 }
+
+/* ==========================================================================
+   2026-12-13 2차 보강
+   ① 상단바 상담 문구 ② 부산 권역 카드 ③ 거래 전 확인(B2B) ④ 모바일 히어로 4대
+   ========================================================================== */
+
+/* ---------- ① 상단바: 상담 언제든 가능 ---------- */
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.topbar-note{margin:0;font-size:12.5px;letter-spacing:.01em;color:rgba(255,255,255,.82);white-space:nowrap}
+.topbar-note .tn-short{display:none}
+.topbar-note::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#5fd0a0;margin-right:7px;vertical-align:middle}
+
+/* ---------- ② 부산 권역 카드 ---------- */
+.area-grid.is-one .area-card-wide + .area-card-wide{margin-top:0}
+.area-card-wide.is-busan{background:linear-gradient(135deg,#ffffff 0%,#eef6ff 100%);border-color:#bcd7ee}
+.area-card-wide.is-busan .area-kicker{color:#155a94}
+.area-card-wide.is-busan .area-kicker::before{content:"BUSAN · ";letter-spacing:.08em;opacity:.75}
+
+/* ---------- ③ 거래 전 확인 (B2B) ---------- */
+.b2b-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.b2b-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 24px 22px;box-shadow:0 20px 44px -36px rgba(7,32,56,.55);
+}
+.b2b-k{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.09em;color:var(--blue);text-transform:uppercase}
+.b2b-card h3{margin:8px 0 13px;font-size:18.5px;line-height:1.35;letter-spacing:-.025em;color:var(--navy)}
+.b2b-card ul{display:grid;gap:8px}
+.b2b-card li{position:relative;padding-left:13px;font-size:13.8px;line-height:1.65;color:var(--ink-2)}
+.b2b-card li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--blue);opacity:.5}
+.b2b-card b{color:var(--navy);font-weight:700}
+.b2b-note{
+  display:flex;gap:9px;align-items:flex-start;margin-top:18px;
+  font-size:12.8px;line-height:1.72;color:var(--muted);
+}
+.b2b-note svg{flex:0 0 auto;width:16px;height:16px;margin-top:3px;fill:currentColor}
+
+@media (max-width:960px){
+  .b2b-grid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .b2b-card{padding:20px 18px 18px}
+  .b2b-card h3{font-size:17px}
+  .b2b-card li{font-size:13.5px}
+}
+
+/* ---------- ④ 모바일 히어로: 사진을 잘라 쓰지 않고 4대가 다 보이는 띠로 ---------- */
+@media (max-width:720px){
+  .hero{display:flex;flex-direction:column}
+  .hero-media{position:relative;inset:auto;order:0;z-index:0;background:#0b2b4a}
+  .hero-media img{
+    height:auto;aspect-ratio:1448/1086;
+    object-fit:cover;object-position:50% 50%;
+  }
+  .hero::after{display:none}
+  .hero-inner{
+    order:1;
+    padding:32px 0 38px;
+    background:linear-gradient(180deg,#08243c 0%,#0b2b4a 100%);
+  }
+  .topbar-note{font-size:12px}
+  .topbar-note .tn-long{display:none}
+  .topbar-note .tn-short{display:inline}
+}
+

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페이지를 찾을 수 없습니다 | 명인산업</title>
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0b2b4a">
+<link rel="icon" href="/assets/favicon.png" sizes="64x64" type="image/png">
+<style>
+  @font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url("/assets/fonts/Pretendard-Regular.woff2") format("woff2")}
+  @font-face{font-family:"Pretendard";font-weight:600;font-display:swap;src:url("/assets/fonts/Pretendard-SemiBold.woff2") format("woff2")}
+  @font-face{font-family:"Pretendard";font-weight:800 900;font-display:swap;src:url("/assets/fonts/Pretendard-ExtraBold.woff2") format("woff2")}
+  :root{--navy:#0b2b4a;--navy-deep:#072038;--blue:#1a6cb0;--accent:#e0402f;--ink:#13202c;--ink-2:#33465a;--muted:#66788a;--line:#e2e8ee}
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;display:flex;flex-direction:column;
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    color:var(--ink);background:#f5f8fb;-webkit-text-size-adjust:100%;
+  }
+  a{text-decoration:none;color:inherit}
+  .topbar{background:var(--navy-deep);color:#fff;font-size:12.5px}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:9px 0}
+  .topbar span{color:#8fb0cb;margin-right:7px}
+  .topbar a{font-weight:800;font-size:15px}
+  .topbar em{font-style:normal;color:rgba(255,255,255,.82)}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+  header.phead{background:#fff;border-bottom:1px solid var(--line)}
+  header.phead .wrap{display:flex;align-items:center;gap:12px;padding:12px 20px}
+  header.phead img{height:40px;width:auto;display:block}
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:56px 20px}
+  .card{
+    width:100%;max-width:620px;background:#fff;border:1px solid var(--line);border-radius:22px;
+    padding:clamp(28px,5vw,48px);box-shadow:0 40px 80px -56px rgba(7,32,56,.6);text-align:center;
+  }
+  .code{font-size:clamp(56px,14vw,84px);font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--navy)}
+  .code span{color:var(--blue)}
+  .eyebrow{margin:14px 0 0;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--blue)}
+  h1{margin:10px 0 0;font-size:clamp(21px,3.4vw,27px);line-height:1.42;letter-spacing:-.03em;color:var(--navy)}
+  .lead{margin:14px auto 0;max-width:30em;font-size:14.5px;line-height:1.8;color:var(--muted)}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+  .btns a{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:52px;padding:0 22px;border-radius:12px;font-size:15.5px;font-weight:800;letter-spacing:-.01em;
+    border:1px solid transparent;transition:background .15s ease,border-color .15s ease;
+  }
+  .b-home{background:var(--navy);color:#fff}
+  .b-home:hover{background:#123a63}
+  .b-call{background:var(--accent);color:#fff}
+  .b-call:hover{background:#c5341f}
+  .btns a.b-sample{background:#f7fbfe;color:var(--navy);border:1px solid #b9cde0}
+  .btns a.b-sample:hover{border-color:var(--blue);color:var(--blue);background:#fff}
+  .btns svg{width:18px;height:18px;fill:currentColor}
+  .quick{margin:26px 0 0;padding-top:20px;border-top:1px dashed #e3ecf4;font-size:13px;line-height:1.8;color:var(--muted)}
+  .quick a{font-weight:700;color:var(--blue)}
+  footer{background:var(--navy-deep);color:#9fb8cf;font-size:12px;text-align:center;padding:18px 20px;line-height:1.7}
+  footer b{color:#fff;font-weight:700}
+  @media (max-width:560px){
+    .topbar .wrap{justify-content:center;text-align:center}
+    .topbar em{display:none}
+    .btns a{flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <p style="margin:0"><span>상담전화</span><a href="tel:01045601767">010-4560-1767</a></p>
+    <em>전화·문자 상담 언제든 가능</em>
+  </div>
+</div>
+
+<header class="phead">
+  <div class="wrap">
+    <a href="/" aria-label="명인산업 홈">
+      <img src="/assets/logo.png" alt="명인산업" width="120" height="40">
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="card" aria-labelledby="err-title">
+    <p class="code">4<span>0</span>4</p>
+    <p class="eyebrow">PAGE NOT FOUND</p>
+    <h1 id="err-title">찾으시는 페이지가 없습니다.</h1>
+    <p class="lead">주소가 바뀌었거나 삭제된 페이지입니다. 아래에서 원하시는 곳으로 바로 이동하시거나, 전화 한 통 주시면 안내해 드립니다.</p>
+
+    <div class="btns">
+      <a class="b-home" href="/">홈으로 가기</a>
+      <a class="b-call" href="tel:01045601767">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.3z"/></svg>
+        전화 상담
+      </a>
+      <a class="b-sample" href="/#sample-form">무료 샘플 신청</a>
+    </div>
+
+    <p class="quick">
+      <a href="/service-hotel.html">호텔·모텔 린넨 세탁</a> ·
+      <a href="/service-industrial.html">산업체·기숙사 린넨</a> ·
+      <a href="/service-golf-sauna.html">골프장·사우나 타월</a> ·
+      <a href="/area-gyeongnam.html">경남·부산 지역 안내</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <b>명인산업</b> · 경상남도 김해시 진영읍 하계로 143-2 · <a href="tel:01045601767" style="color:#cfe1f0">010-4560-1767</a><br>
+  © 2026 명인산업. All rights reserved.
+</footer>
+</body>
+</html>
