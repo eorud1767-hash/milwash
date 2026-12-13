@@ -5,24 +5,50 @@
 
 @font-face{
   font-family:"Pretendard";font-weight:400;font-style:normal;font-display:swap;
-  src:url("fonts/Pretendard-Regular.otf") format("opentype");
+  src:url("fonts/Pretendard-Regular.woff2") format("woff2");
 }
 @font-face{
   font-family:"Pretendard";font-weight:500;font-style:normal;font-display:swap;
-  src:url("fonts/Pretendard-Medium.otf") format("opentype");
+  src:url("fonts/Pretendard-Medium.woff2") format("woff2");
 }
 @font-face{
   font-family:"Pretendard";font-weight:600;font-style:normal;font-display:swap;
-  src:url("fonts/Pretendard-SemiBold.otf") format("opentype");
+  src:url("fonts/Pretendard-SemiBold.woff2") format("woff2");
 }
 @font-face{
   font-family:"Pretendard";font-weight:700;font-style:normal;font-display:swap;
-  src:url("fonts/Pretendard-Bold.otf") format("opentype");
+  src:url("fonts/Pretendard-Bold.woff2") format("woff2");
 }
 @font-face{
   font-family:"Pretendard";font-weight:800 900;font-style:normal;font-display:swap;
-  src:url("fonts/Pretendard-ExtraBold.otf") format("opentype");
+  src:url("fonts/Pretendard-ExtraBold.woff2") format("woff2");
 }
+
+/* ---------- 신청서: 개인정보 수집·이용 동의 ---------- */
+.sf-consent{display:flex;gap:9px;align-items:flex-start;margin:6px 0 8px;font-size:13px;line-height:1.5;color:#33475b}
+.sf-consent input{width:17px;height:17px;margin-top:1px;accent-color:#1f6fb2;flex:0 0 auto}
+.sf-consent label{font-weight:700;color:var(--navy);cursor:pointer}
+.sf-consent.is-error label{color:#c0392b}
+.sf-privacy{border:1px solid #e2eaf2;border-radius:10px;padding:0 12px;margin:0 0 14px;background:#f8fbfe}
+.sf-privacy summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#5a7590;padding:9px 0;list-style:none}
+.sf-privacy summary::-webkit-details-marker{display:none}
+.sf-privacy summary::after{content:"+";float:right;font-weight:800;color:#8aa4bb}
+.sf-privacy[open] summary::after{content:"\2013"}
+.sf-privacy ul{margin:0 0 10px;padding:0;display:grid;gap:5px;font-size:12px;color:#5f7488;line-height:1.65;list-style:none}
+.sf-privacy b{color:#2d4b6a;font-weight:700;margin-right:5px}
+
+/* ---------- 하단 문의 방법 카드 (중복 폼 정리) ---------- */
+.contact-alt{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(22px,3vw,34px);box-shadow:0 40px 80px -50px rgba(0,0,0,.65)}
+.contact-alt .sf-title{font-size:18.5px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.4}
+.contact-alt .sf-sub{margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.65}
+.contact-alt-list{margin:18px 0 4px;display:grid;gap:12px}
+.contact-alt-list li{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;align-items:baseline;padding-bottom:12px;border-bottom:1px dashed #e3ecf4}
+.contact-alt-list li:last-child{border-bottom:0;padding-bottom:0}
+.contact-alt-list b{font-size:12.5px;color:#7c93a8;font-weight:700}
+.contact-alt-list a{font-weight:800;color:var(--navy);font-size:16.5px;letter-spacing:-.01em}
+.contact-alt-list a:hover{color:var(--accent)}
+.contact-alt-list li>span{grid-column:2;font-size:12.5px;color:var(--muted);line-height:1.6}
+.contact-alt .form-actions{margin-top:18px}
 
 /* ---------- 브랜드 비주얼 밴드 (원본 index.html 인라인 스타일 이전) ---------- */
 .brand-band{background:linear-gradient(120deg,#0a2743 0%,#0b2b4a 55%,#123a63 100%);color:#fff;padding:clamp(40px,5vw,72px) 0}

@@ -66,8 +66,8 @@
   window.addEventListener('resize', markActive);
   markActive();
 
-  /* ---------- 견적 문의 폼 ---------- */
-  var form = document.getElementById('quoteForm');
+  /* ---------- 문자·카톡용 문의 문구 복사 (하단 문의 카드) ---------- */
+  var copyBtn = document.getElementById('btnCopyTemplate');
   var statusEl = document.getElementById('formStatus');
 
   function say(msg, isError) {
@@ -76,123 +76,40 @@
     statusEl.classList.toggle('is-error', !!isError);
   }
 
-  function readForm() {
-    return {
-      company: (document.getElementById('company').value || '').trim(),
-      phone: (document.getElementById('phone').value || '').trim(),
-      industry: document.getElementById('industry').value || '',
-      region: document.getElementById('region').value || '',
-      message: (document.getElementById('message').value || '').trim()
-    };
-  }
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var text = [
+        '[명인산업 견적·샘플 문의]',
+        '업체명: ',
+        '연락처: ',
+        '업종: ',
+        '객실 수 / 세대 수: ',
+        '월 예상 물량: ',
+        '수거 희망 주기: ',
+        '지역·품목 메모: '
+      ].join('\n');
 
-  function buildText(d) {
-    var lines = [
-      '[명인산업 견적·샘플 문의]',
-      '업체명: ' + (d.company || '-'),
-      '연락처: ' + (d.phone || '-'),
-      '업종: ' + (d.industry || '미선택'),
-      '지역: ' + (d.region || '미선택'),
-      '문의내용: ' + (d.message || '-')
-    ];
-    return lines.join('\n');
-  }
+      function done() { say('문의 문구를 복사했습니다. 문자·카카오톡에 붙여넣어 보내 주세요.'); }
+      function fail() { say('복사가 되지 않았습니다. 전화 010-4560-1767로 문의해 주세요.', true); }
 
-  function validate(d) {
-    if (!d.company) {
-      say('업체명을 입력해 주세요.', true);
-      document.getElementById('company').focus();
-      return false;
-    }
-    if (!d.phone) {
-      say('연락처를 입력해 주세요.', true);
-      document.getElementById('phone').focus();
-      return false;
-    }
-    if (!/^[0-9+\-\s()]{7,}$/.test(d.phone)) {
-      say('연락처 형식을 확인해 주세요. (예: 010-0000-0000)', true);
-      document.getElementById('phone').focus();
-      return false;
-    }
-    return true;
-  }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
 
-  // 모바일 사파리·크롬에서도 안정적으로 열리도록 앵커 클릭으로 실행합니다.
-  function openLink(href) {
-    var a = document.createElement('a');
-    a.href = href;
-    a.style.display = 'none';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { a.remove(); }, 0);
-  }
-
-  function mailtoLink(d) {
-    var subject = '[명인산업] 견적·샘플 문의' + (d.company ? ' - ' + d.company : '');
-    return 'mailto:' + EMAIL +
-      '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(buildText(d));
-  }
-
-  function smsLink(text) {
-    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    var sep = isIOS ? '&' : '?';
-    return 'sms:' + PHONE + sep + 'body=' + encodeURIComponent(text);
-  }
-
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var d = readForm();
-      if (!validate(d)) return;
-      say('메일 앱으로 문의 내용을 담았습니다. 전송 전에 내용을 확인해 주세요.');
-      openLink(mailtoLink(d));
-    });
-
-    var btnSms = document.getElementById('btnSms');
-    if (btnSms) {
-      btnSms.addEventListener('click', function () {
-        var d = readForm();
-        if (!validate(d)) return;
-        say('문자 앱으로 문의 내용을 담았습니다. 전송 버튼을 눌러 주세요.');
-        openLink(smsLink(buildText(d)));
-      });
-    }
-
-    var btnCopy = document.getElementById('btnCopy');
-    if (btnCopy) {
-      btnCopy.addEventListener('click', function () {
-        var d = readForm();
-        if (!validate(d)) return;
-        var text = buildText(d);
-
-        function done() { say('입력하신 내용을 복사했습니다. 문자·카카오톡에 붙여넣어 보내 주세요.'); }
-        function fail() { say('복사가 되지 않았습니다. 내용을 직접 선택해 복사해 주세요.', true); }
-
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(done).catch(fallback);
-        } else {
-          fallback();
-        }
-
-        function fallback() {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
-          document.body.appendChild(ta);
-          ta.select();
-          var ok = false;
-          try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-          document.body.removeChild(ta);
-          ok ? done() : fail();
-        }
-      });
-    }
-
-    form.addEventListener('input', function () {
-      if (statusEl && statusEl.textContent) say('');
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        ok ? done() : fail();
+      }
     });
   }
 
@@ -239,8 +156,11 @@
       var company = (sfCompany && sfCompany.value || '').trim();
       var phone = (sfPhone && sfPhone.value || '').trim();
       var industry = (document.getElementById('sf-industry') || {}).value || '';
-      var memo = (document.getElementById('sf-memo') || {}).value || '';
-      memo = memo.trim();
+      var rooms = ((document.getElementById('sf-rooms') || {}).value || '').trim();
+      var volume = ((document.getElementById('sf-volume') || {}).value || '').trim();
+      var cycle = (document.getElementById('sf-cycle') || {}).value || '';
+      var consent = document.getElementById('sf-consent');
+      var memo = ((document.getElementById('sf-memo') || {}).value || '').trim();
       var honey = (document.getElementById('sf-honey') || {}).value || '';
       honey += (document.getElementById('sf-honeypot') || {}).value || '';
 
@@ -259,13 +179,31 @@
         if (sfPhone) sfPhone.focus();
         return;
       }
+      if (!consent || !consent.checked) {
+        sfSay('개인정보 수집·이용에 동의해 주세요.', true);
+        if (consent) consent.focus();
+        return;
+      }
       if (honey) return; // 스팸 방지용 숨김 항목이 채워진 경우 조용히 무시
+
+      // Apps Script는 company·industry·phone·memo만 메일로 보내므로,
+      // 새로 받는 항목은 한 줄씩 묶어 memo에 함께 담습니다.
+      var memoLines = [];
+      if (rooms) memoLines.push('객실/세대 수: ' + rooms);
+      if (volume) memoLines.push('월 예상 물량: ' + volume);
+      if (cycle) memoLines.push('수거 희망 주기: ' + cycle);
+      if (memo) memoLines.push('메모: ' + memo);
+      memoLines.push('개인정보 동의: 동의');
 
       var payload = {
         company: company,
         industry: industry || '미선택',
         phone: phone,
-        memo: memo || '(미입력)',
+        rooms: rooms,
+        volume: volume,
+        cycle: cycle,
+        consent: '동의',
+        memo: memoLines.join(' / '),
         honey: ''
       };
 
